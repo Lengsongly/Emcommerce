@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+  <title>Modern Commerce</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+  <script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            "tertiary-fixed":"#ffdbd1","secondary-fixed":"#e4e2e1","on-tertiary-fixed-variant":"#872100",
+            "on-surface-variant":"#434656","on-primary-fixed-variant":"#0039b3","on-error":"#ffffff",
+            "on-secondary":"#ffffff","outline":"#737688","primary":"#0041c8","tertiary-fixed-dim":"#ffb5a0",
+            "primary-container":"#0055ff","inverse-surface":"#2f3131","surface-container-lowest":"#ffffff",
+            "secondary-fixed-dim":"#c8c6c6","surface":"#f9f9f9","background":"#f9f9f9","secondary":"#5f5e5e",
+            "on-secondary-container":"#656464","inverse-primary":"#b6c4ff","on-error-container":"#93000a",
+            "surface-variant":"#e2e2e2","primary-fixed-dim":"#b6c4ff","on-secondary-fixed-variant":"#474747",
+            "inverse-on-surface":"#f1f1f1","surface-dim":"#dadada","surface-bright":"#f9f9f9",
+            "secondary-container":"#e4e2e1","error":"#ba1a1a","on-primary":"#ffffff","outline-variant":"#c3c5d9",
+            "surface-tint":"#004dea","tertiary-container":"#c13301","surface-container-high":"#e8e8e8",
+            "on-tertiary-container":"#ffe1d9","surface-container-highest":"#e2e2e2","on-secondary-fixed":"#1b1c1c",
+            "on-surface":"#1a1c1c","primary-fixed":"#dce1ff","surface-container-low":"#f3f3f3",
+            "tertiary":"#972500","error-container":"#ffdad6","on-primary-container":"#e3e6ff",
+            "on-tertiary-fixed":"#3b0900","on-tertiary":"#ffffff","on-primary-fixed":"#001551",
+            "surface-container":"#eeeeee","on-background":"#1a1c1c"
+          },
+          borderRadius:{ DEFAULT:"0.25rem",lg:"0.5rem",xl:"0.75rem",full:"9999px" },
+          spacing:{ xl:"80px",md:"24px",xs:"4px","margin-mobile":"16px",base:"8px","margin-desktop":"64px",sm:"12px",lg:"48px",gutter:"24px" },
+          fontFamily:{ "label-sm":["Inter"],h2:["Inter"],h3:["Inter"],h1:["Inter"],button:["Inter"],"body-md":["Inter"],"body-lg":["Inter"] },
+          fontSize:{
+            "label-sm":["14px",{lineHeight:"1.2",letterSpacing:"0.01em",fontWeight:"500"}],
+            h2:["32px",{lineHeight:"1.25",letterSpacing:"-0.01em",fontWeight:"600"}],
+            h3:["24px",{lineHeight:"1.3",fontWeight:"600"}],
+            h1:["40px",{lineHeight:"1.2",letterSpacing:"-0.02em",fontWeight:"700"}],
+            button:["16px",{lineHeight:"1",letterSpacing:"0.02em",fontWeight:"600"}],
+            "body-md":["16px",{lineHeight:"1.5",fontWeight:"400"}],
+            "body-lg":["18px",{lineHeight:"1.5",fontWeight:"400"}]
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body { font-family: 'Inter', sans-serif; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+    #toast { transition: opacity 0.3s ease, transform 0.3s ease; }
+    @keyframes pop { 0%,100%{transform:scale(1)} 50%{transform:scale(1.25)} }
+    .pop { animation: pop 0.25s ease; }
+  </style>
+</head>
+<body class="bg-background text-on-background min-h-screen">
+
+  <!-- Toast -->
+  <div id="toast" class="fixed top-5 right-5 z-[999] bg-slate-900 text-white px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3 opacity-0 pointer-events-none -translate-y-2">
+    <span class="material-symbols-outlined text-green-400 text-xl">check_circle</span>
+    <span id="toast-msg" class="text-sm font-medium"></span>
+  </div>
+
+  <!-- Header -->
+  <header id="main-header">
+  <div style="max-width:1400px;margin:0 auto;padding:0 40px;height:64px;display:flex;align-items:center;justify-content:space-between;">
+    <div style="display:flex;align-items:center;gap:16px;">
+      <button onclick="toggleMenu()" style="background:none;border:none;cursor:pointer;padding:4px;">
+        <span class="material-symbols-outlined" style="color:var(--ink)">menu</span>
+      </button>
+      <a href="index.html" style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:var(--ink);text-decoration:none;letter-spacing:-0.02em;">MODERN COMMERCE</a>
+    </div>
+    <nav id="main-nav" style="display:flex;gap:36px;align-items:center;">
+      <a href="index.html" style="font-size:13px;font-weight:600;color:var(--primary);text-decoration:none;border-bottom:2px solid var(--primary);padding-bottom:2px;">Home</a>
+      <a href="products.html" style="font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--muted)'">Products</a>
+      <a href="cart.html" style="font-size:13px;font-weight:500;color:var(--muted);text-decoration:none;transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--muted)'">Orders</a>
+    </nav>
+    <div style="display:flex;align-items:center;gap:20px;">
+      <button onclick="window.location.href='search.html'" style="background:none;border:none;cursor:pointer;padding:4px;color:var(--muted);transition:color 0.2s;" onmouseover="this.style.color='var(--primary)'" onmouseout="this.style.color='var(--muted)'">
+        <span class="material-symbols-outlined">search</span>
+      </button>
+      <button onclick="window.location.href='cart.html'" class="relative active:opacity-70 transition-opacity">
+          <span class="material-symbols-outlined">shopping_cart</span>
+          <span id="cart-badge" class="absolute -top-1 -right-1 bg-primary text-white text-[10px] w-4 h-4 rounded-full hidden items-center justify-center font-bold">0</span>
+        </button>
+    </div>
+  </div>
+  <!-- Mobile menu -->
+  <div id="mobile-menu" style="display:none;background:white;border-top:1px solid var(--mid);padding:20px 40px;flex-direction:column;gap:16px;">
+    <a href="index.html" style="font-size:14px;font-weight:600;color:var(--primary);text-decoration:none;">Home</a>
+    <a href="products.html" style="font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;">Products</a>
+    <a href="cart.html" style="font-size:14px;font-weight:500;color:var(--ink);text-decoration:none;">Orders / Cart</a>
+  </div>
+</header>
+
+
+
+  <main class="max-w-7xl mx-auto px-6 py-12 flex gap-gutter">
+    <!-- Sidebar -->
+    <aside class="hidden lg:block w-72 shrink-0">
+      <div class="sticky top-28 space-y-lg">
+        <div>
+          <h3 class="font-h3 text-h3 mb-md">Categories</h3>
+          <ul class="space-y-sm" id="category-filters">
+            <li><label class="flex items-center gap-base cursor-pointer group">
+              <input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" type="checkbox" value="Performance Gear" onchange="applyFilters()" />
+              <span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Performance Gear</span>
+            </label></li>
+            <li><label class="flex items-center gap-base cursor-pointer group">
+              <input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" type="checkbox" value="Smart Devices" onchange="applyFilters()" />
+              <span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Smart Devices</span>
+            </label></li>
+            <li><label class="flex items-center gap-base cursor-pointer group">
+              <input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" type="checkbox" value="Lifestyle Accessories" onchange="applyFilters()" />
+              <span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Lifestyle Accessories</span>
+            </label></li>
+            <li><label class="flex items-center gap-base cursor-pointer group">
+              <input class="rounded border-outline-variant text-primary focus:ring-primary h-5 w-5" type="checkbox" value="Professional Tools" onchange="applyFilters()" />
+              <span class="font-body-md text-body-md text-on-surface-variant group-hover:text-primary transition-colors">Professional Tools</span>
+            </label></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="font-h3 text-h3 mb-md">Price Range</h3>
+          <div class="space-y-sm">
+            <input id="price-range" class="w-full h-1 bg-surface-variant rounded-lg appearance-none cursor-pointer accent-primary" max="1200" min="0" step="10" type="range" value="1200" oninput="updatePriceLabel(this.value); applyFilters()" />
+            <div class="flex justify-between items-center font-label-sm text-label-sm text-on-surface-variant">
+              <span>$0</span><span id="price-label">$1,200</span>
+            </div>
+          </div>
+        </div>
+        <div>
+          <h3 class="font-h3 text-h3 mb-md">Quick Filters</h3>
+          <div class="flex flex-wrap gap-xs">
+            <span id="filter-new" onclick="toggleQuickFilter('new')" class="cursor-pointer bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm transition-all">New Arrivals</span>
+            <span id="filter-top" onclick="toggleQuickFilter('top')" class="cursor-pointer bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm transition-all">Best Seller</span>
+          </div>
+        </div>
+        <button onclick="clearFilters()" class="w-full py-2 border border-secondary text-secondary rounded-lg font-label-sm text-label-sm hover:bg-secondary hover:text-white transition-all">Clear All Filters</button>
+      </div>
+    </aside>
+
+    <div class="flex-1">
+      <div class="flex justify-between items-end mb-xl">
+        <div>
+          <h1 class="font-h1 text-h1 text-on-surface mb-xs">Explore All Products</h1>
+          <p id="result-count" class="font-body-md text-body-md text-on-surface-variant">Showing 8 premium items</p>
+        </div>
+        <div class="flex items-center gap-sm">
+          <span class="font-label-sm text-label-sm text-on-surface-variant hidden sm:inline">Sort by:</span>
+          <select onchange="sortProducts(this.value)" class="bg-transparent border-none font-label-sm text-label-sm text-on-surface focus:ring-0 cursor-pointer">
+            <option value="default">Most Popular</option>
+            <option value="newest">Newest</option>
+            <option value="low">Price: Low to High</option>
+            <option value="high">Price: High to Low</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-gutter"></div>
+
+      <div id="no-results" class="hidden text-center py-20 text-on-surface-variant">
+        <span class="material-symbols-outlined text-5xl mb-4 block">search_off</span>
+        <p class="font-h3 text-h3 mb-2">No products match your filters</p>
+        <button onclick="clearFilters()" class="mt-2 text-primary underline font-label-sm">Clear all filters</button>
+      </div>
+
+      <div class="mt-xl flex justify-center">
+        <button class="px-lg py-sm border-2 border-secondary text-secondary font-button text-button rounded-lg hover:bg-secondary hover:text-white transition-all duration-300">
+          Load More Products
+        </button>
+      </div>
+    </div>
+  </main>
+
+  
+
+<script>
+  // ===================== SHARED PRODUCT DATA =====================
+  const PRODUCTS = [
+    { id:1, name:"Titanium Studio Wireless", category:"Smart Devices", price:299, badge:"New", badgeType:"primary",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuDodAFfAoXP6ZxSNvAwMbt4ncs6A6wc2VddGcusotP5GweJx_21AJbYIMBq63xgYw3loDl9869hRGMgUjvUy1a0yw99hrzm4MD-pbORBTxGevE18gv6wTMoe4JBBCTIQ4g3P8ZRyY-arRneDO795xasx_dqdUov1dd7lmI9-pjfqNmhtjk3R7ZN147THgJJmDKMBmJPJbhRhZuJdn2hcu19QfRDH6UOaED8oPNFF1GOllLS_ch9-cPz5hNJliUxni5HZTyLC31QnzE",
+      desc:"Premium wireless headphones with studio-grade sound, 30hr battery, and active noise cancellation." },
+    { id:2, name:"Lunar Series 5", category:"Smart Devices", price:449, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuAZfzLzVJc9Gl_94nF7zTe3-bKL7eugt8SFrg6xEayr_WyDLgZn6YlHmG-4d2lHk1-bx0CWZA4Cvw1Kn9IfBEHwadBvNYKw27bqZVR9hCi92n_NhrDVhB5lCozP9iyrkOrkMWBpTdrmNNerrAQ3UVn-TqthUnQ4NjhbF38G3kAcE8v3si549G8VTJJcmxa2RAH47hQD3FbKS0413Iy93yOPdCTidGEavWAUJkVNEWLcmpLYYGjI0XZzE69Lew-gFec7qys5IaBSti4",
+      desc:"Next-generation smartwatch with health tracking, GPS, and a stunning always-on AMOLED display." },
+    { id:3, name:"Velocity Air Pro", category:"Performance Gear", price:180, badge:"Best Seller", badgeType:"tertiary",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuAGoPeevu_6QxD_PYnIT-qYmA66pes2pvga7EBP9sJu5reEgED9r3UYGwOSd_N3cmEmIbgGouKIw67Q-jO6GLWF0BbX12EbN-lr4PYfwAzVTvYC33Rv-S8Qv-dt-MVoMksS3A4ijZvL__r-dsFme7NEsUTHCbeAm2GPtRS00hsOC0N0Mmv31wGoqSr4FpZ7t7X9ckcRjms5oycfHTyRBWXgcMJjQK-s0pAiI4I3pUhxf_eziSD6c0w1XgwsuNN-xG8v9QV6dpVe7UI",
+      desc:"Lightweight running shoes engineered for elite performance with responsive foam and breathable mesh." },
+    { id:4, name:"Nomad Leather Shell", category:"Lifestyle Accessories", price:125, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuCelZHQwe1eDmvAKurqjod2ydo6aI-DXDZptFTDIw660wcO96OL-9quOwKqDNAiO3sCJdjhbt6xuiw6GDYaoHd81D7sNeTgatuxg6g6xa2RJQlcKQmXE_Mq9qapvoNs7-tkOwiCCMmXkF1t89XSYPlP9-NvIELRTncPPiWXMTHjM0S1Dmgh2VBQD6VEStW13drHzLeRYj7MgTWOi5fHp75OslQcWddN8__teulvD9SkCKagwms5ZD8eaI-0OLnnx82H8MjGi2IH8I8",
+      desc:"Handcrafted full-grain leather backpack with padded laptop compartment and sustainable lining." },
+    { id:5, name:"Optic X-Pro Mirrorless", category:"Professional Tools", price:1200, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuCubHdACflBXktKbNehdjuAkZBdjzilC3jmBVs1BKi4AjG1Yo3fBnVk6S2vxZjiuURGjp7h592KaC6fKbz9bkBt7Q9slgFjXS3lrFlq5U9PZVgHuS3ztsen216IwLTrqun7c-KYbtLMvoBzZQGPTKPr4ma4dNxuswIHyqCHGH7cCIqfVt4VbmZBTZhLb7YSbhmcjpJHj_YZQDjLz9WSM0vykPcDWOoviLduoL9ey7KnPd6VbiF8AZgyGeVco-_7EZmBl9nurRZ7En0",
+      desc:"45MP full-frame mirrorless camera with 8K video, dual card slots, and weather sealing." },
+    { id:6, name:"Heritage Oak Timepiece", category:"Lifestyle Accessories", price:189, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuAA6PDXxOVLCXIN1tlnwgPQH6Qs_tExEpLKFt7JBE0BkX7tb2BH5fTrjoBbLbTWCCSfoHJf8i4Ei_5IrSYgjXBd733QhrQbp9994YDJW2YO3-eOrNau3sIVZrULKH8baXkKLu8oVcgGHbC_4pfs-R8gYWKiCo2f-ajPYZgIGR7PB7FO5FZiLMAX-rOhKm-1_uQxmhNWQQmUcwe8G5hSEK0qm0ssseB6Cd_vFxQr4zHGqukcORWvj98sCy9BJiydwHtzCj9_gbnsVuk",
+      desc:"Swiss-inspired analog watch with sapphire crystal glass and genuine leather strap." },
+    { id:7, name:"Amber Horizon Shades", category:"Lifestyle Accessories", price:210, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuBmqm9GfQjz0qsEHWiM253mIc1Lq3dK03r-JzOr98Pin1DnQ3Gl4mgPi5_oOnGu6gq_4o2nb1h1LiPXicugUyX3W4G03Geug8f4jhASaChEjVc4OjGcsjXJFtGyS6KHAokUr_8-5HDd7vAOiKm_E_rN7TJHs7bLRWpm3_2ZzW089fSmbVuBGaYlE3_zIYEdFzRkrUP6Sz4t_Cq9SnDB4jujjiEtjtsRaGlKgqkTk71CjMP4Sq6FTo0kG3CYxdXPMbimOgkw-HiSHuY",
+      desc:"Polarized UV400 sunglasses with acetate frames and scratch-resistant lenses." },
+    { id:8, name:"Aura Portable Sound", category:"Smart Devices", price:89, badge:"",
+      img:"https://lh3.googleusercontent.com/aida-public/AB6AXuC-1ldqLwxZH8O4seNqukJAGULggsfcy5dHpiOAgLgXto-g4t7BMn_78Qs5xJA14GzjKjh4AjaU8NEROUPfLzHBQ6rO4K_Qg_UctpI53vFfJYWq28BRASREoXfVQIz_a190GaOdmM_-YqA4MCohaG2DL6AL552RDPlJyxh6fQ9uZknFnYgfdGGdnIv-VR8kVBWt-xX_yFVD6OLIWpjXsfGNLv28cx8Oe37onei2qYXB4PUKUkMhn1S2kfclV8Vs7ZEQm7UVcLSfypI",
+      desc:"360° portable speaker with 12hr battery, IP67 waterproof, and deep bass radiator." },
+  ];
+  localStorage.setItem('mc_products', JSON.stringify(PRODUCTS));
+
+  // ===================== CART =====================
+  function getCart() { try { return JSON.parse(localStorage.getItem('mc_cart') || '[]'); } catch(e) { return []; } }
+  function saveCart(c) { localStorage.setItem('mc_cart', JSON.stringify(c)); }
+  function getCartCount() { return getCart().reduce((s,i) => s + i.qty, 0); }
+
+  function addToCart(id) {
+    const p = PRODUCTS.find(x => x.id === id); if (!p) return;
+    const cart = getCart();
+    const ex = cart.find(i => i.id === id);
+    if (ex) ex.qty++; else cart.push({...p, qty:1});
+    saveCart(cart); updateBadge();
+    showToast(`"${p.name}" added to cart!`);
+  }
+
+  function updateBadge() {
+    const n = getCartCount(), b = document.getElementById('cart-badge');
+    if (!b) return;
+    b.textContent = n > 9 ? '9+' : n;
+    n > 0 ? (b.classList.remove('hidden'), b.classList.add('flex')) : (b.classList.add('hidden'), b.classList.remove('flex'));
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    document.getElementById('toast-msg').textContent = msg;
+    t.style.opacity = '1'; t.style.transform = 'translateY(0)'; t.style.pointerEvents = 'auto';
+    clearTimeout(window._toastTimer);
+    window._toastTimer = setTimeout(() => { t.style.opacity='0'; t.style.transform='translateY(-8px)'; t.style.pointerEvents='none'; }, 2600);
+  }
+
+  // ===================== RENDER =====================
+  function renderProducts(list) {
+    const grid = document.getElementById('product-grid');
+    const noRes = document.getElementById('no-results');
+    const count = document.getElementById('result-count');
+    if (!list.length) { grid.innerHTML=''; noRes.classList.remove('hidden'); count.textContent='No products found'; return; }
+    noRes.classList.add('hidden');
+    count.textContent = `Showing ${list.length} premium item${list.length!==1?'s':''}`;
+    grid.innerHTML = list.map(p => `
+      <div class="group bg-white rounded-lg transition-all duration-300 shadow-[0px_4px_20px_rgba(0,0,0,0.05)] hover:shadow-[0px_8px_30px_rgba(0,0,0,0.08)] cursor-pointer"
+           onclick="goProduct(${p.id})">
+        <div class="relative overflow-hidden aspect-[4/5] rounded-t-lg">
+          <img alt="${p.name}" src="${p.img}" class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105" loading="lazy"/>
+          ${p.badge ? `<span class="absolute top-4 ${p.badgeType==='tertiary'?'right-4 bg-tertiary-container text-on-tertiary-container':'left-4 bg-primary text-white'} font-label-sm text-label-sm px-3 py-1 rounded-lg">${p.badge}</span>` : ''}
+        </div>
+        <div class="p-md space-y-sm">
+          <h3 class="font-h3 text-body-lg text-on-surface line-clamp-1">${p.name}</h3>
+          <p class="font-label-sm text-label-sm text-on-surface-variant">${p.category}</p>
+          <div class="flex items-center justify-between pt-base">
+            <span class="font-h2 text-h3 text-primary">$${p.price.toFixed(2)}</span>
+            <button onclick="event.stopPropagation(); btnAdd(this,${p.id})"
+              class="bg-primary text-white p-2 rounded-lg hover:bg-primary-container active:scale-95 transition-all">
+              <span class="material-symbols-outlined block">add_shopping_cart</span>
+            </button>
+          </div>
+        </div>
+      </div>`).join('');
+  }
+
+  function btnAdd(btn, id) { btn.classList.add('pop'); btn.addEventListener('animationend',()=>btn.classList.remove('pop'),{once:true}); addToCart(id); }
+  function goProduct(id) { window.location.href = `search.html?product=${id}`; }
+  function toggleMobileMenu() { document.getElementById('mobile-menu').classList.toggle('hidden'); }
+
+  // ===================== FILTERS =====================
+  let activeQuickFilters = [];
+  let currentSort = 'default';
+
+  function toggleQuickFilter(type) {
+    const el = document.getElementById(`filter-${type}`);
+    const idx = activeQuickFilters.indexOf(type);
+    if (idx > -1) { activeQuickFilters.splice(idx,1); el.className='cursor-pointer bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm transition-all'; }
+    else { activeQuickFilters.push(type); el.className='cursor-pointer bg-primary text-white px-3 py-1 rounded-full font-label-sm text-label-sm transition-all'; }
+    applyFilters();
+  }
+
+  function applyFilters() {
+    const maxPrice = parseInt(document.getElementById('price-range').value);
+    const cats = [...document.querySelectorAll('#category-filters input:checked')].map(c => c.value);
+    let f = PRODUCTS.filter(p => {
+      if (p.price > maxPrice) return false;
+      if (cats.length && !cats.includes(p.category)) return false;
+      if (activeQuickFilters.includes('new') && p.badge !== 'New') return false;
+      if (activeQuickFilters.includes('top') && p.badge !== 'Best Seller') return false;
+      return true;
+    });
+    f = doSort(f, currentSort);
+    renderProducts(f);
+  }
+
+  function doSort(list, val) {
+    let s = [...list];
+    if (val==='low') s.sort((a,b) => a.price - b.price);
+    else if (val==='high') s.sort((a,b) => b.price - a.price);
+    else if (val==='newest') s.reverse();
+    return s;
+  }
+
+  function sortProducts(val) { currentSort = val; applyFilters(); }
+  function updatePriceLabel(v) { document.getElementById('price-label').textContent = `$${parseInt(v).toLocaleString()}`; }
+
+  function clearFilters() {
+    document.querySelectorAll('#category-filters input').forEach(c => c.checked=false);
+    document.getElementById('price-range').value = 1200; updatePriceLabel(1200);
+    activeQuickFilters = [];
+    ['new','top'].forEach(f => { const el = document.getElementById(`filter-${f}`); if(el) el.className='cursor-pointer bg-surface-variant text-on-surface-variant px-3 py-1 rounded-full font-label-sm text-label-sm transition-all'; });
+    renderProducts(PRODUCTS);
+  }
+
+  // ===================== INIT =====================
+  renderProducts(PRODUCTS); updateBadge();
+</script>
+</body>
+</html>
